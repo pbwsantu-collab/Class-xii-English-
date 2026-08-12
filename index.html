@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literary Study Hub</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-glow: #6366f1;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            border-radius: 9999px;
+            border: 1px solid var(--card-border);
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1100px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            margin-bottom: 1rem;
+        }
+
+        .card h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #ffffff;
+        }
+
+        .card h3 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #818cf8;
+        }
+
+        .card-footer .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        /* Hover States */
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 0.05;
+        }
+
+        .card:hover .card-footer .arrow {
+            transform: translateX(5px);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.8rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Literary Study Apps Hub</h1>
+        <p>Interactive study materials, analysis, and worksheets</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, or genre..." onkeyup="filterCards()">
+    </div>
+
+    <main class="grid" id="appGrid">
+
+        <a href="https://pbwsantu-collab.github.io/Ulysses-/" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag">Poetry</span>
+                <h2>Ulysses</h2>
+                <h3>Alfred, Lord Tennyson</h3>
+            </div>
+            <div class="card-footer">
+                <span>Launch App</span>
+                <span class="arrow">&rarr;</span>
+            </div>
+        </a>
+
+        <a href="https://pbwsantu-collab.github.io/RIDERS-TO-THE-SEA/" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag">Drama</span>
+                <h2>Riders to the Sea</h2>
+                <h3>J. M. Synge</h3>
+            </div>
+            <div class="card-footer">
+                <span>Launch App</span>
+                <span class="arrow">&rarr;</span>
+            </div>
+        </a>
+
+        <a href="https://pbwsantu-collab.github.io/Our-Casuarina-Tree-class-xii/" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag">WBCHSE Class XII</span>
+                <h2>Our Casuarina Tree</h2>
+                <h3>Toru Dutt</h3>
+            </div>
+            <div class="card-footer">
+                <span>Launch App</span>
+                <span class="arrow">&rarr;</span>
+            </div>
+        </a>
+
+        <a href="https://pbwsantu-collab.github.io/The-Night-Train-at-Deoli/" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag">Short Story</span>
+                <h2>The Night Train at Deoli</h2>
+                <h3>Ruskin Bond</h3>
+            </div>
+            <div class="card-footer">
+                <span>Launch App</span>
+                <span class="arrow">&rarr;</span>
+            </div>
+        </a>
+
+        <a href="https://pbwsantu-collab.github.io/Strong-Roots/" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag">Prose / WBCHSE XII</span>
+                <h2>Strong Roots</h2>
+                <h3>A. P. J. Abdul Kalam</h3>
+            </div>
+            <div class="card-footer">
+                <span>Launch App</span>
+                <span class="arrow">&rarr;</span>
+            </div>
+        </a>
+
+        <a href="https://pbwsantu-collab.github.io/The-Bet/" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag">Short Story</span>
+                <h2>The Bet</h2>
+                <h3>Anton Chekhov</h3>
+            </div>
+            <div class="card-footer">
+                <span>Launch App</span>
+                <span class="arrow">&rarr;</span>
+            </div>
+        </a>
+
+    </main>
+
+    <script>
+        function filterCards() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('h2').textContent.toLowerCase();
+                const author = card.querySelector('h3').textContent.toLowerCase();
+                const tag = card.querySelector('.tag').textContent.toLowerCase();
+
+                if (title.includes(input) || author.includes(input) || tag.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
