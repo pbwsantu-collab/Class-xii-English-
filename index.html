@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Literary Study Hub</title>
     <style>
+        /* --- Reset & Root Variables --- */
         :root {
             --bg-color: #0f172a;
             --card-bg: rgba(30, 41, 59, 0.7);
             --card-border: rgba(255, 255, 255, 0.1);
-            --accent-glow: #6366f1;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --shadow-glow: 0 12px 30px -10px rgba(99, 102, 241, 0.3);
         }
 
         * {
@@ -24,54 +25,57 @@
 
         body {
             background-color: var(--bg-color);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2rem 1rem;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
                 radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
             background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
+        /* --- Header --- */
         header {
             text-align: center;
-            margin-bottom: 2.5rem;
-            animation: fadeInDown 0.8s ease-out;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.6s ease-out;
         }
 
         header h1 {
-            font-size: 2.5rem;
+            font-size: 2.4rem;
             font-weight: 800;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
         }
 
         header p {
             color: var(--text-secondary);
             font-size: 1rem;
+            margin-top: 0.2rem;
         }
 
+        /* --- Search Bar --- */
         .search-container {
             width: 100%;
             max-width: 500px;
-            margin-bottom: 2.5rem;
-            animation: fadeIn 1s ease-out;
+            margin-bottom: 2rem;
         }
 
         .search-input {
             width: 100%;
-            padding: 0.9rem 1.25rem;
+            padding: 0.8rem 1.2rem;
             border-radius: 9999px;
             border: 1px solid var(--card-border);
             background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
             color: var(--text-primary);
             font-size: 0.95rem;
-            backdrop-filter: blur(10px);
             outline: none;
             transition: all 0.3s ease;
         }
@@ -81,74 +85,93 @@
             box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
         }
 
+        /* --- Grid Layout --- */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
             width: 100%;
             max-width: 1100px;
-            animation: fadeInUp 0.8s ease-out;
+            animation: fadeInUp 0.6s ease-out;
         }
 
+        /* --- Card Design --- */
         .card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 16px;
-            padding: 1.5rem;
+            padding: 1.2rem;
             text-decoration: none;
             color: inherit;
             backdrop-filter: blur(12px);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
         }
 
+        /* Subtle gradient overlay on hover */
         .card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: var(--accent-gradient);
             opacity: 0;
-            transition: opacity 0.4s ease;
+            transition: opacity 0.3s ease;
             z-index: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card:hover::before {
+            opacity: 0.06;
         }
 
         .card-content {
             position: relative;
             z-index: 1;
+            flex-grow: 1;
         }
 
+        /* --- Card Elements --- */
         .tag {
             display: inline-block;
-            padding: 0.25rem 0.75rem;
+            padding: 0.2rem 0.7rem;
             border-radius: 9999px;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             background: rgba(99, 102, 241, 0.2);
             color: #a5b4fc;
-            margin-bottom: 1rem;
+            margin-bottom: 0.6rem;
         }
 
+        /* Colorful tag variants */
+        .tag.youtube { background: rgba(255, 0, 0, 0.2); color: #f87171; }
+        .tag.mcq { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .tag.poetry { background: rgba(52, 211, 153, 0.2); color: #34d399; }
+        .tag.drama { background: rgba(251, 146, 60, 0.2); color: #fb923c; }
+        .tag.prose { background: rgba(96, 165, 250, 0.2); color: #60a5fa; }
+
         .card h2 {
-            font-size: 1.35rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            margin-bottom: 0.3rem;
             color: #ffffff;
+            margin-bottom: 0.2rem;
+            line-height: 1.3;
         }
 
         .card h3 {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
             color: var(--text-secondary);
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
         }
 
         .card-footer {
@@ -157,50 +180,34 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 1rem;
-            padding-top: 0.75rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.8rem;
             font-weight: 600;
             color: #818cf8;
         }
 
         .card-footer .arrow {
-            transition: transform 0.3s ease;
-        }
-
-        /* Hover States */
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(168, 85, 247, 0.4);
-            box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.3);
-        }
-
-        .card:hover::before {
-            opacity: 0.05;
+            transition: transform 0.2s ease;
         }
 
         .card:hover .card-footer .arrow {
-            transform: translateX(5px);
+            transform: translateX(4px);
         }
 
-        /* Animations */
+        /* --- Animations --- */
         @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
+            from { opacity: 0; transform: translateY(-15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Responsive Design */
+        /* --- Responsive --- */
         @media (max-width: 640px) {
             header h1 { font-size: 1.8rem; }
             .grid { grid-template-columns: 1fr; }
@@ -210,19 +217,46 @@
 <body>
 
     <header>
-        <h1>Literary Study Apps Hub</h1>
-        <p>Interactive study materials, analysis, and worksheets</p>
+        <h1>📚 Literary Study Hub</h1>
+        <p>Interactive study materials, analysis & worksheets</p>
     </header>
 
     <div class="search-container">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, or genre..." onkeyup="filterCards()">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search by title, author, or tag..." onkeyup="filterCards()">
     </div>
 
     <main class="grid" id="appGrid">
 
+        <!-- --- NEW: YouTube Playlist Card (Colorful) --- -->
+        <a href="https://youtube.com/playlist?list=PLuwU5PKxbLJqa1thxr7q0n7HXSw_EMimr&si=BdN4HhHRoLaPy05_" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag youtube">🎬 YouTube</span>
+                <h2>CLASS XII Playlist</h2>
+                <h3>10 videos · Literary Analysis</h3>
+            </div>
+            <div class="card-footer">
+                <span>Watch Now</span>
+                <span class="arrow">▶</span>
+            </div>
+        </a>
+
+        <!-- --- MCQ App --- -->
+        <a href="https://pbwsantu-collab.github.io/MCQS-HS-26/" target="_blank" class="card">
+            <div class="card-content">
+                <span class="tag mcq">📝 MCQ</span>
+                <h2>SEMESTER-III MCQ 2026-27</h2>
+                <h3>197 Questions · Complete Bank</h3>
+            </div>
+            <div class="card-footer">
+                <span>Launch App</span>
+                <span class="arrow">&rarr;</span>
+            </div>
+        </a>
+
+        <!-- --- Ulysses --- -->
         <a href="https://pbwsantu-collab.github.io/Ulysses-/" target="_blank" class="card">
             <div class="card-content">
-                <span class="tag">Poetry</span>
+                <span class="tag poetry">📜 Poetry</span>
                 <h2>Ulysses</h2>
                 <h3>Alfred, Lord Tennyson</h3>
             </div>
@@ -232,9 +266,10 @@
             </div>
         </a>
 
+        <!-- --- Riders to the Sea --- -->
         <a href="https://pbwsantu-collab.github.io/RIDERS-TO-THE-SEA/" target="_blank" class="card">
             <div class="card-content">
-                <span class="tag">Drama</span>
+                <span class="tag drama">🎭 Drama</span>
                 <h2>Riders to the Sea</h2>
                 <h3>J. M. Synge</h3>
             </div>
@@ -244,9 +279,10 @@
             </div>
         </a>
 
+        <!-- --- Our Casuarina Tree --- -->
         <a href="https://pbwsantu-collab.github.io/Our-Casuarina-Tree-class-xii/" target="_blank" class="card">
             <div class="card-content">
-                <span class="tag">WBCHSE Class XII</span>
+                <span class="tag poetry">🌿 Poetry</span>
                 <h2>Our Casuarina Tree</h2>
                 <h3>Toru Dutt</h3>
             </div>
@@ -256,9 +292,10 @@
             </div>
         </a>
 
+        <!-- --- The Night Train at Deoli --- -->
         <a href="https://pbwsantu-collab.github.io/The-Night-Train-at-Deoli/" target="_blank" class="card">
             <div class="card-content">
-                <span class="tag">Short Story</span>
+                <span class="tag prose">🚂 Short Story</span>
                 <h2>The Night Train at Deoli</h2>
                 <h3>Ruskin Bond</h3>
             </div>
@@ -268,9 +305,10 @@
             </div>
         </a>
 
+        <!-- --- Strong Roots --- -->
         <a href="https://pbwsantu-collab.github.io/Strong-Roots/" target="_blank" class="card">
             <div class="card-content">
-                <span class="tag">Prose / WBCHSE XII</span>
+                <span class="tag prose">🌱 Prose</span>
                 <h2>Strong Roots</h2>
                 <h3>A. P. J. Abdul Kalam</h3>
             </div>
@@ -280,9 +318,10 @@
             </div>
         </a>
 
+        <!-- --- The Bet --- -->
         <a href="https://pbwsantu-collab.github.io/The-Bet/" target="_blank" class="card">
             <div class="card-content">
-                <span class="tag">Short Story</span>
+                <span class="tag prose">♟️ Short Story</span>
                 <h2>The Bet</h2>
                 <h3>Anton Chekhov</h3>
             </div>
@@ -296,7 +335,7 @@
 
     <script>
         function filterCards() {
-            const input = document.getElementById('searchInput').value.toLowerCase();
+            const query = document.getElementById('searchInput').value.toLowerCase();
             const cards = document.querySelectorAll('.card');
 
             cards.forEach(card => {
@@ -304,13 +343,10 @@
                 const author = card.querySelector('h3').textContent.toLowerCase();
                 const tag = card.querySelector('.tag').textContent.toLowerCase();
 
-                if (title.includes(input) || author.includes(input) || tag.includes(input)) {
-                    card.style.display = "flex";
-                } else {
-                    card.style.display = "none";
-                }
+                const match = title.includes(query) || author.includes(query) || tag.includes(query);
+                card.style.display = match ? 'flex' : 'none';
             });
         }
     </script>
 </body>
-</html>
+            </html>
